@@ -23,7 +23,7 @@ export async function optionalAuth(req, res, next) {
       const decoded = await getAuth().verifyIdToken(token);
       req.userId = decoded.uid;
     } catch {
-      // proceed without userId
+      
     }
   }
   next();

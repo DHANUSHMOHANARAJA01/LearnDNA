@@ -26,7 +26,6 @@ router.post('/analyze', optionalAuth, optionalSession, async (req, res, next) =>
     } else if (req.sessionId) {
       profileId = await updateSessionProfile(req.sessionId, profile);
     } else {
-      // return ephemeral profile without persisting
       profileId = 'ephemeral';
     }
 
